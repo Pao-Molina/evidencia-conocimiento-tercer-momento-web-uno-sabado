@@ -174,6 +174,112 @@ Reutilización: El código queda fuertemente "acoplado". La lógica para obtener
     * **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
 
 **[ESPACIO PARA TU RESPUESTA 3]**
+/*
+- 3.1 API
+Imagina que estás en un restaurante. Tú eres el Cliente (el usuario en una app) y la Cocina es el sistema que tiene lo que necesitas (los datos o la funcionalidad).
+No puedes simplemente entrar a la cocina y prepararte tu comida (acceder a la base de datos). Necesitas un intermediario.
+El Mesero es la API (Application Programming Interface - Interfaz de Programación de Aplicaciones).
+Tú (cliente) le das al mesero (API) un pedido específico desde un menú (la documentación de la API). El mesero va a la cocina (servidor), le da tu pedido, la cocina lo prepara, y el mesero te trae exactamente lo que pediste (la respuesta con los datos).
+
+En resumen, una API es un "mesero" digital: un conjunto de reglas y definiciones que permite que dos aplicaciones de software diferentes se comuniquen entre sí, sin necesidad de saber cómo funciona la otra por dentro.
+
+- 3.2 API REST
+(Representational State Transfer) Es como un conjunto de "buenas prácticas" para que los "meseros" (APIs) sean eficientes, predecibles y fáciles de entender
+
+Sus principios clave son:
+**Separación Cliente-Servidor:** El cliente (tu app) y el servidor (donde están los datos) son independientes.
+
+**Sin Estado (Stateless):** Este es el más importante. El servidor no guarda memoria de quién eres entre una petición y otra. Cada vez que le pides algo, tienes que enviarle toda la información necesaria (como tu "ticket" o token de autenticación).
+
+**Analogía:** Es como una máquina expendedora. No te "recuerda". Cada vez que quieres un refresco, tienes que volver a meter dinero (autenticación) y presionar el botón (petición).
+
+**Uso de Recursos:** Todo es un "recurso" (un usuario, un producto, un post).
+
+**Uso de métodos HTTP:** Usa los verbos estándar de HTTP para manipular esos recursos:
+GET: Para obtener datos (Ej: GET /usuarios/5 trae al usuario 5).
+POST: Para crear un nuevo recurso (Ej: POST /usuarios para crear un usuario).
+PUT / PATCH: Para actualizar un recurso existente.
+DELETE: Para borrar un recurso (Ej: DELETE /usuarios/5).
+
+- 3.3 ENDPOINT
+Un Endpoint (o "punto final") es la dirección URL específica a la que tu aplicación llama para obtener o manipular un recurso en particular.
+Si la API es el restaurante entero, el endpoint es la mesa específica o el plato específico en el menú que quieres pedir.
+
+**En el ejemplo: https://rickandmortyapi.com/api/character/2**
+
+URL Base de la API: https://rickandmortyapi.com/api/ (Esta es la "dirección del restaurante").
+
+**El Endpoint:** /character/2 (Esta es tu "orden" específica).
+
+Analicemos ese endpoint:
+
+/character: Le estás diciendo a la API que quieres acceder al recurso "personaje".
+
+/2: Le estás especificando que quieres el personaje que tiene el ID número 2.
+
+¿Qué información esperarías obtener? Esperarías recibir una respuesta (generalmente en formato JSON) con todos los datos del personaje número 2 de la serie Rick and Morty, que, si revisas la serie, es Morty Smith.
+
+CÓDIGO
+Se espera lo siguiente:
+{
+  "id": 2,
+  "name": "Morty Smith",
+  "status": "Alive",
+  "species": "Human",
+  "gender": "Male",
+  "origin": {
+    "name": "Earth (C-137)",
+    "url": "..."
+  },
+}
+
+- 3.4 POSTMAN - THUNDER CLIENT
+Son clientes de API (o herramientas de prueba de API).
+Su función principal es permitir a los desarrolladores probar las APIs manualmente, sin tener que escribir una aplicación completa primero.
+
+Volviendo a la analogía del restaurante:
+En lugar de construir todo tu restaurante (tu aplicación web o móvil) solo para descubrir que el mesero (API) te trae la comida equivocada o que la cocina (servidor) está cerrada...
+
+**...Postman** te permite ir directamente al mostrador de la cocina, darle órdenes de prueba al mesero (GET /character/2) y ver exactamente qué te trae de vuelta, cómo se ve y cuánto tarda.
+
+**Te permite:**
+Enviar peticiones (GET, POST, PUT, DELETE) fácilmente.
+Ver la respuesta del servidor (los datos, los códigos de estado).
+Probar la autenticación.
+Depurar (debuggear) por qué una petición está fallando.
+
+- 3.5 CÓDIGOS DE ESTADO HTTP
+Los códigos de estado son la respuesta corta que el servidor le da al cliente antes de enviar los datos. Es un resumen rápido de "cómo fue tu petición".
+
+**5.1. Códigos 100-199: Respuestas Informativas** 
+Propósito General: "Espera un momento, estoy procesando tu petición".
+¿Qué indican? Son respuestas provisionales. Le dicen al cliente "Recibí la primera parte de tu petición, todo va bien, por favor continúa enviando el resto" o "Estoy cambiando de protocolo". Rara vez los ves directamente en el desarrollo web frontend.
+    Ejemplo: 100 Continue (Continúa): El servidor recibió los encabezados de la petición y le dice al cliente que proceda a enviar el cuerpo de la misma.
+
+**5.2. Códigos 200-299: Respuestas Exitosas** 
+Propósito General: "¡Todo salió perfecto!"
+¿Qué indican? Que la petición fue recibida, entendida y aceptada exitosamente.
+    Ejemplo: 200 OK: La respuesta estándar para una petición exitosa. Si pediste datos (GET), los datos vienen en la respuesta.
+    Otro ejemplo: 201 Created: Se usó para peticiones POST (crear) exitosas. Significa "Recibí tus datos y he creado un nuevo recurso exitosamente".
+
+**5.3. Códigos 300-399: Redirecciones** 
+Propósito General: "Lo que buscas ya no está aquí; necesitas ir a otra parte".
+¿Qué indican? Que el cliente necesita tomar una acción adicional (generalmente, seguir una nueva URL) para completar la petición.
+    Ejemplo: 301 Moved Permanently (Movido Permanentemente): El recurso que buscas se ha mudado a una nueva dirección URL para siempre. El navegador (cliente) debería ir a esa nueva dirección automáticamente.
+
+**5.4. Códigos 400-499: Errores del Cliente** 
+Propósito General: "Tú (el cliente) hiciste algo mal".
+¿Qué indican? Que la petición es incorrecta y el servidor no puede procesarla. El error está de tu lado (el lado del cliente).
+    Ejemplo: 404 Not Found (No Encontrado): El error más famoso. Significa que intentaste acceder a un endpoint o recurso que no existe en el servidor.
+    Otro ejemplo: 403 Forbidden (Prohibido): El servidor entendió tu petición, pero se niega a autorizarla. Sabe quién eres, pero no tienes permiso para ver ese recurso.
+    Otro ejemplo: 401 Unauthorized (No Autorizado): No tienes credenciales (no has iniciado sesión) para acceder a ese recurso.
+
+**5.5. Códigos 500-599: Errores del Servidor**
+Propósito General: "Yo (el servidor) hice algo mal".
+¿Qué indican? Que el cliente hizo una petición válida, pero el servidor falló al intentar procesarla. El error está del lado del servidor.
+    Ejemplo: 500 Internal Server Error (Error Interno del Servidor): Es el error genérico. Significa que algo se rompió en el servidor (un bug en el código, la base de datos se cayó, etc.) y no supo cómo manejarlo.
+
+*/
 
 ---
 
