@@ -8,9 +8,60 @@
 * **1.2.** ¿Qué significa el famoso error `Maximum call stack size exceeded` y cómo podrías provocarlo intencionalmente con un pequeño y simple fragmento de código? (Incluye el código de ejemplo).
 
 **[ESPACIO PARA TU RESPUESTA 1]**
+/*1.1 CALL STACK
+También conocido como "Pila de Tareas", es una estructura de datos fundamental que utiliza el motor de JavaScript para rastrear la ejecución de las funciones en un código. La función principal del Call Stack es saber qué función se está ejecutando en este preciso momento y qué función debe reanudarse en cuanto la actual termine.
+
+El mecanismo funciona así:
+    -->Push (Empujar): Cuando tu código llama (invoca) a una función, JavaScript la "empuja" (añade) a la cima de la pila.
+    -->Ejecución: El motor de JavaScript siempre ejecuta la función que se encuentra en la cima de la pila.
+    -->Pop (Sacar): Cuando esa función termina (ya sea porque llega a su fin o porque encuentra una instrucción return), JavaScript la "saca" (elimina) de la cima de la pila.
+    -->Reanudación: El control regresa a la función que estaba justo debajo en la pila, la cual se convierte en la nueva cima y continúa su ejecución.
+
+Analogía: Eres un Chef que debe realizar sus tareas de manera ordenada
+
+    Tarea 1: Lees la receta principal, que dice: "Preparar el Banquete". Pones la tarjeta "Preparar Banquete" en el atril.
+        Call Stack: [prepararBanquete]
+
+    Tarea 2: Para preparar el banquete, lo primero que necesitas es "Hacer la Salsa". Pausas la tarea del banquete y pones la tarjeta "Hacer Salsa" encima de la anterior.
+        Call Stack: [prepararBanquete, hacerSalsa]
+
+    Tarea 3: Te pones a hacer la salsa, pero la receta de la salsa te dice: "Primero, Picar las Verduras". Pausas la salsa y pones la tarjeta "Picar Verduras" encima de la pila.
+        Call Stack: [prepararBanquete, hacerSalsa, picarVerduras]
+
+En este momento, solo puedes concentrarte en la tarea que está arriba del todo: "Picar Verduras".
+Terminas la Tarea 3: Acabas de picar. Tomas la tarjeta "Picar Verduras" y la sacas (pop) de la pila. ¡Tarea completada!
+        Call Stack: [prepararBanquete, hacerSalsa]
+
+Reanudas la Tarea 2: Miras el atril. La tarea de la cima ahora es "Hacer la Salsa". Reanudas esa tarea (usando las verduras que acabas de picar).
+Terminas la Tarea 2: La salsa está lista. Sacas (pop) la tarjeta "Hacer Salsa".
+        Call Stack: [prepararBanquete]
+
+Reanudas la Tarea 1: Miras el atril. La única tarea que queda es "Preparar el Banquete". La reanudas y la terminas.
+Terminas la Tarea 1: Sacas (pop) la última tarjeta.
+
+El atril (el Call Stack) está vacío. ¡Tu programa ha terminado!
+
+
+1.2 MAXUMUM CALL STACK SIZE EXCEEDED
+
+Este error, también conocido popularmente como Stack Overflow, ocurre cuando el Call Stack (la Pila de Llamadas) se llena por completo y, literalmente, se desborda. El Call Stack es una estructura con memoria limitada y finita. No puedes apilar funciones indefinidamente.
+El error se produce cuando sigues "empujando" (push) nuevas llamadas a funciones en la pila, una tras otra, sin que ninguna de las funciones anteriores termine y sea "sacada" (pop).
+
+La causa más común, y la forma más fácil de provocarlo, es mediante una recursión infinita. Esto sucede cuando una función se llama a sí misma repetidamente, pero el programador olvidó incluir una "condición de salida" (o "caso base") que le diga a la función cuándo debe dejar de llamarse
+
+CÓDIGO
+
+Definimos una función que se llama a sí misma
+
+function desbordarLaPila() {
+  console.log("¡Llamando otra vez!");
+  desbordarLaPila();
+}
+desbordarLaPila();
+
+*/
 
 ---
-
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
