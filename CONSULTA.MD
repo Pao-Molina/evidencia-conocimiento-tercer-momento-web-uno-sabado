@@ -166,7 +166,7 @@ Reutilización: El código queda fuertemente "acoplado". La lógica para obtener
 * **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
 * **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
 * **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
-* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 
     * **Codigos (100-199):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
     * **Codigos (200-299):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
     * **Codigos (300-399):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
@@ -327,3 +327,42 @@ Propósito: Realizar operaciones de limpieza.
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
 **[ESPACIO PARA TU RESPUESTA 5]**
+/*
+- 5.1 ASYNC - AWAIT
+Son dos palabras clave que trabajan juntas para permitirte escribir código asíncrono que se ve y se lee como si fuera código síncrono (código que se ejecuta línea por línea, de arriba abajo).
+
+*A. Palabra clave async*
+Se coloca antes de la declaración de una función (ej: async function miFuncion() { ... }).
+Su principal efecto es asegurar que la función siempre devolverá una Promesa. Si la función devuelve un valor simple (no una Promesa), JavaScript la envuelve automáticamente en una Promesa que se resuelve con ese valor.
+
+*B. Palabra clave await*
+Solo puede ser utilizada dentro de una función marcada como async.
+Su trabajo es pausar temporalmente la ejecución de la función async hasta que la Promesa a su derecha se resuelva (fulfilled) o se rechace (rejected).
+Una vez que la promesa se resuelve, await "desempaca" el valor de la promesa y lo asigna a una variable, permitiendo que la función async continúe.
+
+*La mejora sobre .then() y .catch()*
+async/await soluciona o mejora dos grandes problemas de las cadenas de .then() y .catch()
+    *Legibilidad (Adiós a las Cadenas):* Las largas cadenas de .then().then().then() pueden ser difíciles de seguir visualmente. Con async/await, el código se lee de forma plana y secuencial, como si fuera una receta paso a paso
+    *Manejo de Errores (El try...catch Clásico):* Con .then() y .catch(), el manejo de errores es una estructura separada. Con async/await, se puede usar la estructura de control de errores try...catch que ya conoces de la programación síncrona, envolviendo el código asíncrono. Esto es mucho más intuitivo y evita errores
+
+- 5.2 AZUCAR SINTACTICO
+La afirmación de que async/await es "azúcar sintáctico" sobre las Promesas significa que async/await es simplemente una manera más bonita y cómoda de escribir código que, en realidad, está ejecutándose como Promesas y .then() por debajo.
+
+El Proceso Base (La Promesa): Tienes que moler el café, calentar el agua, preparar el café, calentar la leche, y combinarlos. Este es el proceso base, largo y laborioso (como escribir las cadenas de .then()).
+
+El Azúcar Sintáctico (async/await): Es el botón de una cafetera automática que dice "Latte".
+
+- 5.3 CÓDIGO ASYNC/ AWAIT
+Manejo de errores con async/await
+
+async function ejecutar() {
+  try {
+    const datos = await llamadaAsincrona();
+    // Si hay un error en la línea anterior,
+    // la ejecución salta DIRECTAMENTE al 'catch'.
+  } catch (error) {
+    console.error("Algo salió mal en la llamada:", error);
+  }
+}
+
+*/
