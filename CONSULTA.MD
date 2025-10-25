@@ -289,7 +289,35 @@ Propósito General: "Yo (el servidor) hice algo mal".
 * **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
 
 **[ESPACIO PARA TU RESPUESTA 4]**
+/*
+- 4.1 PROMISE
+Una Promesa es un Objeto de JavaScript que funciona como una garantía o un recibo de que la función que has llamado eventualmente te devolverá un valor o te informará que algo salió mal. La promesa en sí misma no es el dato, sino el contenedor del estado de la operación.
 
+Una Promesa existe siempre en uno de estos tres estados:
+*Pending:* Es el estado inicial. La operación asíncrona (como descargar un archivo) aún está en curso, y la promesa no ha retornado ni un valor ni un error.
+*Fulfilled:* El estado de éxito. La operación asíncrona ha finalizado correctamente, y la promesa contiene el valor resultante (los datos).
+*Rejected:* El estado de falla. La operación asíncrona falló, y la promesa contiene la razón del fallo (el objeto Error).
+
+- 4.2 PROMISE EN UN CALLBACK HELL
+Las Promesas resuelven el "Callback Hell" gracias a la cadena de métodos (chaining).
+En lugar de anidar funciones (callbacks) unas dentro de otras, las Promesas permiten que cada paso asíncrono se conecte al siguiente de forma secuencial y legible, aplanando el código.
+
+*El papel de .then(), .catch() y .finally()*
+- A. .then(onFulfilled, onRejected)
+El método .then() es el corazón de la cadena. Se utiliza para adjuntar callbacks que se ejecutarán cuando la promesa se cumpla (fulfilled).
+Propósito: Encadenar el siguiente paso en la secuencia asíncrona.
+    ¿Cómo soluciona el problema? Cuando una función dentro de un .then() retorna un valor, ese valor se envuelve automáticamente en una nueva promesa. Esto permite que la siguiente función .then() se adjunte al resultado de la anterior, creando una cadena vertical limpia
+
+- B. .catch(onRejected)
+El método .catch() es el gran salvador del manejo de errores que era tan repetitivo en el Callback Hell. Se utiliza para adjuntar un callback que se ejecutará si la promesa es rechazada (rejected).
+Propósito: Manejar cualquier error que ocurra en cualquier punto de la cadena de .then() anteriores.
+    ¿Cómo soluciona el problema? Centraliza el manejo de errores. En lugar de escribir un if (error) { ... } repetitivo en cada nivel de anidación, solo necesitas un .catch() al final de la cadena. Si cualquier paso falla, la ejecución salta inmediatamente a este único bloque de .catch().
+
+- C. .finally(onSettled)
+El método .finally() se ejecuta cuando la promesa ha sido establecida (settled), es decir, no importa si terminó con éxito (fulfilled) o con un error (rejected).
+Propósito: Realizar operaciones de limpieza.
+    Ejemplo: Se usa comúnmente para acciones que deben ejecutarse siempre, como: ocultar un spinner de carga, cerrar una conexión o liberar recursos, sin importar si los datos se obtuvieron o no.
+*/
 ---
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
